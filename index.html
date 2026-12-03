@@ -30,6 +30,7 @@
   <button class="btn main" id="install" type="button" hidden>Instalar en el celular</button>
   <a class="btn alt" id="open" href="https://claude.ai/artifact/56aHbdXgwC1KWTpCJU4en8">Abrir Despensa</a>
   <p class="hint" id="ios" hidden>En iPhone: tocá Compartir y después "Agregar a inicio".</p>
+  <p class="hint" id="manual" hidden>¿No aparece "Instalar"? Tocá los tres puntos ⋮ de Chrome y elegí "Instalar app" o "Agregar a la pantalla principal".</p>
 </main>
 <script>
 {
@@ -46,6 +47,7 @@
     btn.onclick = async () => { if (!ev) return; ev.prompt(); await ev.userChoice; ev = null; btn.hidden = true; };
     addEventListener("appinstalled", () => { document.getElementById("msg").textContent = "¡Listo! Ya está en la pantalla de inicio."; });
     if (/iphone|ipad/i.test(navigator.userAgent)) document.getElementById("ios").hidden = false;
+    else setTimeout(() => { if (!ev) document.getElementById("manual").hidden = false; }, 2500);
   }
 }
 </script>
